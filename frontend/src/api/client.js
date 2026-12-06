@@ -15,7 +15,8 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
     (respuesta) => respuesta,
     (error) => {
-        if (error.response?.status === 401) {
+        // En /token/ un 401 es "credenciales incorrectas": lo maneja Login, no se redirige
+        if (error.response?.status === 401 && error.config.url !== '/token/') {
             localStorage.removeItem('access');
             window.location.href = '/login';
         }

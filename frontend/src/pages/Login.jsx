@@ -10,7 +10,7 @@ export default function Login() {
     const navigate = useNavigate();
 
     const enviar = async (e) => {
-        e.preventDefalult();
+        e.preventDefault();
         try {
             await login(username, password);
             navigate('/');

@@ -24,4 +24,6 @@ export function AuthProvider({ children }) {
     );
 }
 
+// Patrón estándar provider + hook; solo afecta al hot reload de este archivo
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => useContext(AuthContext);
