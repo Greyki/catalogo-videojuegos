@@ -79,7 +79,7 @@ export default function Plataformas() {
                     <div className='card shadow-sm table-responsive'>
                         <table className='table table-hover align-middle mb-0'>
                             <thead>
-                                <tr><th /><th>Nombre</th><th>Fabricante</th><th>Tipo de dispositivo</th>{estaLogueado && <th />}</tr>
+                                <tr><th style={{ width: 120 }}><span className='visually-hidden'>Logo</span></th><th>Nombre</th><th>Fabricante</th><th>Tipo de dispositivo</th>{estaLogueado && <th />}</tr>
                             </thead>
                             <tbody>
                                 {plataformas.map((p) => (

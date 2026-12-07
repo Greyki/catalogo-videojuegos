@@ -50,12 +50,24 @@
     border-color: #7c3aed;
 }
 
-/* Portadas: proporción de carátula y recorte sin deformar */
+/* Portadas: caja vertical como una carátula. "contain" muestra la imagen completa sin recortarla
+   (las carátulas casi llenan la caja; los logos de juego quedan centrados sobre el fondo) */
 .portada {
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    background-color: var(--bs-secondary-bg);
 }
 
+/* Logos de plataformas: misma caja para todos, centrados y sobre fondo blanco
+   (muchos logos son negros y no se verían sobre el tema oscuro) */
 .logo {
-    height: 32px;
+    display: block;
+    margin: 0 auto;
+    width: 88px;
+    height: 36px;
+    object-fit: contain;
+    background-color: #fff;
+    padding: 4px;
+    border-radius: 6px;
 }
