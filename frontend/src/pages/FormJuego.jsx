@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import api from '../api/client';
+import MensajeError from '../components/MensajeError';
 
 const VACIO = {
     titulo: '',
@@ -9,13 +10,7 @@ const VACIO = {
     desarrollador: '',
     anio_lanzamiento: '',
     precio: '',
-    disponibilidad: 'MULTI',
 };
-
-// Django devuelve un string o una lista de strings por campo
-function MensajeError({ mensaje }) {
-    return mensaje ? <p className="error">{[].concat(mensaje).join(" ")}</p> : null;
-}
 
 export default function FormJuego() {
     const { id } = useParams();
@@ -30,8 +25,8 @@ export default function FormJuego() {
         api.get("/plataformas/").then((r) => setPlataformas(r.data));
         if (id) {
         api.get(`/videojuegos/${id}/`).then(({ data }) => {
-            const { titulo, descripcion, genero, desarrollador, anio_lanzamiento, precio, disponibilidad } = data;
-            setDatos({ titulo, descripcion, genero, desarrollador, anio_lanzamiento, precio, disponibilidad });
+            const { titulo, descripcion, genero, desarrollador, anio_lanzamiento, precio } = data;
+            setDatos({ titulo, descripcion, genero, desarrollador, anio_lanzamiento, precio });
             setSeleccionadas(data.plataformas.map((p) => p.id));
         });
         }
@@ -47,6 +42,12 @@ export default function FormJuego() {
     const enviar = async (e) => {
         e.preventDefault();
         setErrores({});
+
+        // Un FormData no puede enviar una lista vacía: sin este chequeo, al editar se conservarían las plataformas anteriores
+        if (seleccionadas.length === 0) {
+            setErrores({ plataformas_ids: 'Selecciona al menos una plataforma' });
+            return;
+        }
 
         // FormData porque se envía un archivo (la portada)
         const formData = new FormData();
@@ -87,13 +88,6 @@ export default function FormJuego() {
 
         <input name="precio" type="number" placeholder="Precio (CLP)" value={datos.precio} onChange={cambiar} />
         <MensajeError mensaje={errores.precio} />
-
-        <select name="disponibilidad" value={datos.disponibilidad} onChange={cambiar}>
-            <option value="MULTI">Multiplataforma</option>
-            <option value="EXCL_CONSOLA">Exclusivo de consola</option>
-            <option value="EXCL_TOTAL">Exclusivo total</option>
-        </select>
-        <MensajeError mensaje={errores.disponibilidad} />
 
         <fieldset>
             <legend>Plataformas</legend>

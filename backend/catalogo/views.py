@@ -1,4 +1,3 @@
-from django.shortcuts import render
 from django.db.models import ProtectedError
 from rest_framework import filters, generics, mixins, status, viewsets
 from rest_framework.exceptions import ValidationError
@@ -38,7 +37,7 @@ class TipoDispositivoDetail(mixins.RetrieveModelMixin, mixins.UpdateModelMixin, 
         try:
             return self.destroy(request, pk)
         except ProtectedError:
-            return Response({'error': 'No se puede eliminar: es tipo de dispositivo tiene plataformas asociadas'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({'error': 'No se puede eliminar: este tipo de dispositivo tiene plataformas asociadas'}, status=status.HTTP_400_BAD_REQUEST)
     
 
 class PlataformaList(generics.ListCreateAPIView):

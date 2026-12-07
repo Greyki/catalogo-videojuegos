@@ -65,3 +65,6 @@ form { display: flex;
 }
 
 div:has(> h1), form, .detalle { padding: 0 24px; }
+table { border-collapse: collapse; background: white; margin: 16px 0; }
+th, td { padding: 6px 12px; border-bottom: 1px solid #ddd; text-align: left; }
+.logo { height: 32px; }

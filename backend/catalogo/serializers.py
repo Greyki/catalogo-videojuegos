@@ -51,6 +51,7 @@ class VideojuegoSerializer(serializers.ModelSerializer):
         model = Videojuego
         fields = ['id', 'titulo', 'descripcion', 'genero', 'desarrollador', 'anio_lanzamiento',
                   'precio', 'disponibilidad', 'disponibilidad_texto', 'plataformas', 'plataformas_ids', 'portada']
+        read_only_fields = ['disponibilidad']  # se calcula a partir de las plataformas
 
     def validate_titulo(self, valor):
         valor = valor.strip()
@@ -69,13 +70,8 @@ class VideojuegoSerializer(serializers.ModelSerializer):
         else:
             plataformas = []
 
-        disponibilidad = datos.get('disponibilidad', getattr(self.instance, 'disponibilidad', None))
-
         if not plataformas:
             raise serializers.ValidationError({'plataformas_ids': 'Selecciona al menos una plataforma'})
 
-        esperada = calcular_disponibilidad(plataformas)
-        if disponibilidad != esperada:
-            texto = Videojuego.Disponibilidad(esperada).label
-            raise serializers.ValidationError({'disponibilidad': f'Según las plataformas elegidas, este juego es "{texto}"'})
+        datos['disponibilidad'] = calcular_disponibilidad(plataformas)
         return datos
