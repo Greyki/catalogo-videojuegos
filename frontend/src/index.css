@@ -1,70 +1,61 @@
-body {
-    font-family: system-ui, sans-serif;
-    margin: 0;
-    background: #f4f4f4;
+/* Tema: Bootstrap en modo oscuro (data-bs-theme="dark" en index.html) con violeta como color principal */
+[data-bs-theme=dark] {
+    --bs-body-bg: #11131a;
+    --bs-body-bg-rgb: 17, 19, 26;
+    --bs-tertiary-bg: #181b25;
+    --bs-tertiary-bg-rgb: 24, 27, 37;
+    --bs-secondary-bg: #222634;
+    --bs-border-color: #2a2f3f;
+    --bs-primary: #7c3aed;
+    --bs-primary-rgb: 124, 58, 237;
+    --bs-link-color: #a78bfa;
+    --bs-link-color-rgb: 167, 139, 250;
+    --bs-link-hover-color: #c4b5fd;
+    --bs-link-hover-color-rgb: 196, 181, 253;
 }
 
-nav {
-    display: flex;
-    gap: 16px;
-    padding: 12px 24px;
-    background: #222;
-}
-nav a, nav button {
-    color: white;
-    text-decoration: none;
-    background: none;
-    border: none;
-    cursor: pointer;
+[data-bs-theme=dark] .card {
+    --bs-card-bg: #181b25;
+    --bs-card-border-color: #2a2f3f;
 }
 
-.filtros {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin: 16px 0;
+.btn-primary {
+    --bs-btn-bg: #7c3aed;
+    --bs-btn-border-color: #7c3aed;
+    --bs-btn-hover-bg: #6d28d9;
+    --bs-btn-hover-border-color: #6d28d9;
+    --bs-btn-active-bg: #5b21b6;
+    --bs-btn-active-border-color: #5b21b6;
+    --bs-btn-disabled-bg: #7c3aed;
+    --bs-btn-disabled-border-color: #7c3aed;
 }
 
-.grilla {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 16px;
+.btn-outline-primary {
+    --bs-btn-color: #a78bfa;
+    --bs-btn-border-color: #7c3aed;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #7c3aed;
+    --bs-btn-hover-border-color: #7c3aed;
+    --bs-btn-active-bg: #6d28d9;
+    --bs-btn-active-border-color: #6d28d9;
 }
 
-.tarjeta {
-    background: white;
-    border-radius: 8px;
-    padding: 8px;
-    color: inherit;
-    text-decoration: none;
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 .25rem rgba(139, 92, 246, .25);
 }
 
-.tarjeta img {
-    width: 100%;
-    aspect-ratio: 5 / 7;
+.form-check-input:checked {
+    background-color: #7c3aed;
+    border-color: #7c3aed;
+}
+
+/* Portadas: proporción de carátula y recorte sin deformar */
+.portada {
+    aspect-ratio: 16 / 10;
     object-fit: cover;
-    border-radius: 4px;
 }
 
-.etiqueta {
-    font-size: 12px;
-    background: #ddd;
-    padding: 2px 6px;
-    border-radius: 4px;
+.logo {
+    height: 32px;
 }
-
-.error { color: #c00;
-    font-size: 14px;
-    margin: 2px 0 8px;
-}
-
-form { display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-width: 520px;
-}
-
-div:has(> h1), form, .detalle { padding: 0 24px; }
-table { border-collapse: collapse; background: white; margin: 16px 0; }
-th, td { padding: 6px 12px; border-bottom: 1px solid #ddd; text-align: left; }
-.logo { height: 32px; }

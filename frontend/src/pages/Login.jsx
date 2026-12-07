@@ -20,12 +20,18 @@ export default function Login() {
     };
 
     return (
-        <form onSubmit={enviar}>
-            <h2>Iniciar Sesión</h2>
-            <input placeholder='Usuario' value={username} onChange={(e) => setUsername(e.target.value)} />
-            <input type='password' placeholder='Contraseña' value={password} onChange={(e) => setPassword(e.target.value)} />
-            {error && <p className='error'>{error}</p>}
-            <button type='submit'>Entrar</button>
+        <form onSubmit={enviar} className='card card-body shadow-sm mx-auto mt-4' style={{ maxWidth: 400 }}>
+            <h1 className='h4 mb-3'>Iniciar sesión</h1>
+            <div className='mb-3'>
+                <label htmlFor='usuario' className='form-label'>Usuario</label>
+                <input id='usuario' className='form-control' autoComplete='username' value={username} onChange={(e) => setUsername(e.target.value)} />
+            </div>
+            <div className='mb-3'>
+                <label htmlFor='clave' className='form-label'>Contraseña</label>
+                <input id='clave' type='password' className='form-control' autoComplete='current-password' value={password} onChange={(e) => setPassword(e.target.value)} />
+            </div>
+            {error && <div className='alert alert-danger py-2'>{error}</div>}
+            <button type='submit' className='btn btn-primary'>Entrar</button>
         </form>
     );
 }

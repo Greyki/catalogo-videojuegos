@@ -69,45 +69,72 @@ export default function FormJuego() {
     };
 
     return (
-        <form onSubmit={enviar}>
-        <h2>{id ? "Editar videojuego" : "Nuevo videojuego"}</h2>
+        <form onSubmit={enviar} className="card card-body shadow-sm mx-auto" style={{ maxWidth: 720 }}>
+        <h1 className="h4 mb-3">{id ? "Editar videojuego" : "Nuevo videojuego"}</h1>
 
-        <input name="titulo" placeholder="Título" value={datos.titulo} onChange={cambiar} />
-        <MensajeError mensaje={errores.titulo} />
+        <div className="mb-3">
+            <label htmlFor="titulo" className="form-label">Título</label>
+            <input id="titulo" name="titulo" className="form-control" value={datos.titulo} onChange={cambiar} />
+            <MensajeError mensaje={errores.titulo} />
+        </div>
 
-        <textarea name="descripcion" placeholder="Descripción" value={datos.descripcion} onChange={cambiar} />
+        <div className="mb-3">
+            <label htmlFor="descripcion" className="form-label">Descripción</label>
+            <textarea id="descripcion" name="descripcion" className="form-control" rows={3} value={datos.descripcion} onChange={cambiar} />
+            <MensajeError mensaje={errores.descripcion} />
+        </div>
 
-        <input name="genero" placeholder="Género" value={datos.genero} onChange={cambiar} />
-        <MensajeError mensaje={errores.genero} />
+        <div className="row g-3 mb-3">
+            <div className="col-md-6">
+                <label htmlFor="genero" className="form-label">Género</label>
+                <input id="genero" name="genero" className="form-control" value={datos.genero} onChange={cambiar} />
+                <MensajeError mensaje={errores.genero} />
+            </div>
+            <div className="col-md-6">
+                <label htmlFor="desarrollador" className="form-label">Desarrollador</label>
+                <input id="desarrollador" name="desarrollador" className="form-control" value={datos.desarrollador} onChange={cambiar} />
+                <MensajeError mensaje={errores.desarrollador} />
+            </div>
+            <div className="col-md-6">
+                <label htmlFor="anio_lanzamiento" className="form-label">Año de lanzamiento</label>
+                <input id="anio_lanzamiento" name="anio_lanzamiento" type="number" className="form-control" value={datos.anio_lanzamiento} onChange={cambiar} />
+                <MensajeError mensaje={errores.anio_lanzamiento} />
+            </div>
+            <div className="col-md-6">
+                <label htmlFor="precio" className="form-label">Precio (CLP)</label>
+                <input id="precio" name="precio" type="number" className="form-control" value={datos.precio} onChange={cambiar} />
+                <MensajeError mensaje={errores.precio} />
+            </div>
+        </div>
 
-        <input name="desarrollador" placeholder="Desarrollador" value={datos.desarrollador} onChange={cambiar} />
-        <MensajeError mensaje={errores.desarrollador} />
-
-        <input name="anio_lanzamiento" type="number" placeholder="Año" value={datos.anio_lanzamiento} onChange={cambiar} />
-        <MensajeError mensaje={errores.anio_lanzamiento} />
-
-        <input name="precio" type="number" placeholder="Precio (CLP)" value={datos.precio} onChange={cambiar} />
-        <MensajeError mensaje={errores.precio} />
-
-        <fieldset>
-            <legend>Plataformas</legend>
-            {plataformas.map((p) => (
-            <label key={p.id}>
-                <input type="checkbox" checked={seleccionadas.includes(p.id)} onChange={() => marcarPlataforma(p.id)} />
-                {p.nombre} <small>({p.tipo_dispositivo_nombre})</small>
-            </label>
-            ))}
+        <fieldset className="mb-3">
+            <legend className="form-label fs-6">Plataformas</legend>
+            <div className="row row-cols-1 row-cols-sm-2">
+                {plataformas.map((p) => (
+                <div key={p.id} className="col">
+                    <div className="form-check">
+                        <input id={`plataforma-${p.id}`} type="checkbox" className="form-check-input" checked={seleccionadas.includes(p.id)} onChange={() => marcarPlataforma(p.id)} />
+                        <label htmlFor={`plataforma-${p.id}`} className="form-check-label">
+                            {p.nombre} <small className="text-body-secondary">({p.tipo_dispositivo_nombre})</small>
+                        </label>
+                    </div>
+                </div>
+                ))}
+            </div>
+            <MensajeError mensaje={errores.plataformas_ids} />
         </fieldset>
-        <MensajeError mensaje={errores.plataformas_ids} />
 
-        <label>
-            Portada (jpg, png o webp, máx. 2 MB)
-            <input type="file" accept=".jpg,.jpeg,.png,.webp" onChange={(e) => setPortada(e.target.files[0])} />
-        </label>
-        <MensajeError mensaje={errores.portada} />
+        <div className="mb-3">
+            <label htmlFor="portada" className="form-label">Portada (jpg, png o webp, máx. 2 MB)</label>
+            <input id="portada" type="file" className="form-control" accept=".jpg,.jpeg,.png,.webp" onChange={(e) => setPortada(e.target.files[0])} />
+            <MensajeError mensaje={errores.portada} />
+        </div>
 
         <MensajeError mensaje={errores.non_field_errors} />
-        <button type="submit">Guardar</button>
+        <div className="d-flex gap-2 mt-2">
+            <button type="submit" className="btn btn-primary">Guardar</button>
+            <button type="button" className="btn btn-outline-secondary" onClick={() => navigate(-1)}>Cancelar</button>
+        </div>
         </form>
     );
 }

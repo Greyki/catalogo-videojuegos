@@ -55,45 +55,61 @@ export default function TiposDispositivo() {
     };
 
     return (
-        <div>
-            <h1>Tipos de dispositivo</h1>
-            <MensajeError mensaje={errores.error} />
+        <>
+            <h1 className='h3 mb-3'>Tipos de dispositivo</h1>
+            {errores.error && <div className='alert alert-danger'>{[].concat(errores.error).join(' ')}</div>}
 
-            <table>
-                <thead>
-                    <tr><th>Nombre</th><th>Descripción</th><th>Plataformas</th>{estaLogueado && <th />}</tr>
-                </thead>
-                <tbody>
-                    {tipos.map((t) => (
-                        <tr key={t.id}>
-                            <td>{t.nombre}</td>
-                            <td>{t.descripcion}</td>
-                            <td>{t.cantidad_plataformas}</td>
-                            {estaLogueado && (
-                                <td>
-                                    <button onClick={() => editar(t)}>Editar</button>
-                                    <button onClick={() => eliminar(t)}>Eliminar</button>
-                                </td>
-                            )}
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+            <div className='row g-4'>
+                <div className={estaLogueado ? 'col-lg-8' : 'col-12'}>
+                    <div className='card shadow-sm table-responsive'>
+                        <table className='table table-hover align-middle mb-0'>
+                            <thead>
+                                <tr><th>Nombre</th><th>Descripción</th><th>Plataformas</th>{estaLogueado && <th />}</tr>
+                            </thead>
+                            <tbody>
+                                {tipos.map((t) => (
+                                    <tr key={t.id}>
+                                        <td>{t.nombre}</td>
+                                        <td className='text-body-secondary'>{t.descripcion}</td>
+                                        <td>{t.cantidad_plataformas}</td>
+                                        {estaLogueado && (
+                                            <td className='text-end text-nowrap'>
+                                                <button onClick={() => editar(t)} className='btn btn-sm btn-outline-primary'>Editar</button>
+                                                <button onClick={() => eliminar(t)} className='btn btn-sm btn-outline-danger ms-1'>Eliminar</button>
+                                            </td>
+                                        )}
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
 
-            {estaLogueado && (
-                <form onSubmit={guardar}>
-                    <h2>{editando ? 'Editar tipo de dispositivo' : 'Nuevo tipo de dispositivo'}</h2>
+                {estaLogueado && (
+                    <div className='col-lg-4'>
+                        <form onSubmit={guardar} className='card card-body shadow-sm'>
+                            <h2 className='h5 mb-3'>{editando ? 'Editar tipo de dispositivo' : 'Nuevo tipo de dispositivo'}</h2>
 
-                    <input name='nombre' placeholder='Nombre' value={datos.nombre} onChange={cambiar} />
-                    <MensajeError mensaje={errores.nombre} />
+                            <div className='mb-3'>
+                                <label htmlFor='nombre' className='form-label'>Nombre</label>
+                                <input id='nombre' name='nombre' className='form-control' value={datos.nombre} onChange={cambiar} />
+                                <MensajeError mensaje={errores.nombre} />
+                            </div>
 
-                    <textarea name='descripcion' placeholder='Descripción' value={datos.descripcion} onChange={cambiar} />
-                    <MensajeError mensaje={errores.descripcion} />
+                            <div className='mb-3'>
+                                <label htmlFor='descripcion' className='form-label'>Descripción</label>
+                                <textarea id='descripcion' name='descripcion' className='form-control' rows={3} value={datos.descripcion} onChange={cambiar} />
+                                <MensajeError mensaje={errores.descripcion} />
+                            </div>
 
-                    <button type='submit'>Guardar</button>
-                    {editando && <button type='button' onClick={limpiar}>Cancelar</button>}
-                </form>
-            )}
-        </div>
+                            <div className='d-flex gap-2'>
+                                <button type='submit' className='btn btn-primary'>Guardar</button>
+                                {editando && <button type='button' onClick={limpiar} className='btn btn-outline-secondary'>Cancelar</button>}
+                            </div>
+                        </form>
+                    </div>
+                )}
+            </div>
+        </>
     );
 }

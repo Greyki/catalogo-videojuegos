@@ -33,36 +33,41 @@ export default function Catalogo() {
         : plataforma;
 
     return (
-        <div>
-            <h1>Catálogo de videojuegos</h1>
-            <div className='filtros'>
-                <input name='search' placeholder='Buscar por título, género o desarrollador' value={filtros.search} onChange={cambiar} />
-
-                <select name='tipo_dispositivo' value={filtros.tipo_dispositivo} onChange={cambiar}>
-                    <option value="">Todos los tipos de dispositivo</option>
-                    {tiposDispositivo.map((d) => <option key={d.id} value={d.id}>{d.nombre}</option>)}
-                </select>
-
-                <select name='plataforma' value={filtros.plataforma} onChange={cambiar}>
-                    <option value="">Todos los tipos de plataforma</option>
-                    {plataformasVisibles.map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}
-                </select>
-
-                <select name='disponibilidad' value={filtros.disponibilidad} onChange={cambiar}>
-                    <option value="">Toda la disponibilidad</option>
-                    <option value="MULTI">Multiplataforma</option>
-                    <option value="EXCL_CONSOLA">Exclusivo de consola</option>
-                    <option value="EXCL_TOTAL">Exclusivo total</option>
-                </select>
+        <>
+            <h1 className='h3 mb-3'>Catálogo de videojuegos</h1>
+            <div className='row g-2 mb-4'>
+                <div className='col-md-5'>
+                    <input name='search' className='form-control' aria-label='Buscar' placeholder='Buscar por título, género o desarrollador' value={filtros.search} onChange={cambiar} />
+                </div>
+                <div className='col-md'>
+                    <select name='tipo_dispositivo' className='form-select' aria-label='Tipo de dispositivo' value={filtros.tipo_dispositivo} onChange={cambiar}>
+                        <option value="">Todos los tipos de dispositivo</option>
+                        {tiposDispositivo.map((d) => <option key={d.id} value={d.id}>{d.nombre}</option>)}
+                    </select>
+                </div>
+                <div className='col-md'>
+                    <select name='plataforma' className='form-select' aria-label='Plataforma' value={filtros.plataforma} onChange={cambiar}>
+                        <option value="">Todas las plataformas</option>
+                        {plataformasVisibles.map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}
+                    </select>
+                </div>
+                <div className='col-md'>
+                    <select name='disponibilidad' className='form-select' aria-label='Disponibilidad' value={filtros.disponibilidad} onChange={cambiar}>
+                        <option value="">Toda la disponibilidad</option>
+                        <option value="MULTI">Multiplataforma</option>
+                        <option value="EXCL_CONSOLA">Exclusivo de consola</option>
+                        <option value="EXCL_TOTAL">Exclusivo total</option>
+                    </select>
+                </div>
             </div>
 
-            {cargando ? <p>Cargando...</p> : error ? <p className='error'>{error}</p> : (
-                juegos.length === 0 ? <p>No se encontraron juegos</p> : (
-                    <div className='grilla'>
-                        {juegos.map((j) => <TarjetaJuego key={j.id} juego={j} />)}
+            {cargando ? <p className='text-body-secondary'>Cargando...</p> : error ? <div className='alert alert-danger'>{error}</div> : (
+                juegos.length === 0 ? <p className='text-body-secondary'>No se encontraron juegos</p> : (
+                    <div className='row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3'>
+                        {juegos.map((j) => <div key={j.id} className='col'><TarjetaJuego juego={j} /></div>)}
                     </div>
                 )
             )}
-        </div>
+        </>
     );
 }

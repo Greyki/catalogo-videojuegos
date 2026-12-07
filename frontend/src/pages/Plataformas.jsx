@@ -70,58 +70,77 @@ export default function Plataformas() {
     };
 
     return (
-        <div>
-            <h1>Plataformas</h1>
-            <MensajeError mensaje={errores.error} />
+        <>
+            <h1 className='h3 mb-3'>Plataformas</h1>
+            {errores.error && <div className='alert alert-danger'>{[].concat(errores.error).join(' ')}</div>}
 
-            <table>
-                <thead>
-                    <tr><th /><th>Nombre</th><th>Fabricante</th><th>Tipo de dispositivo</th>{estaLogueado && <th />}</tr>
-                </thead>
-                <tbody>
-                    {plataformas.map((p) => (
-                        <tr key={p.id}>
-                            <td>{p.logo && <img src={p.logo} alt={p.nombre} className='logo' />}</td>
-                            <td>{p.nombre}</td>
-                            <td>{p.fabricante}</td>
-                            <td>{p.tipo_dispositivo_nombre}</td>
-                            {estaLogueado && (
-                                <td>
-                                    <button onClick={() => editar(p)}>Editar</button>
-                                    <button onClick={() => eliminar(p)}>Eliminar</button>
-                                </td>
-                            )}
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+            <div className='row g-4'>
+                <div className={estaLogueado ? 'col-lg-8' : 'col-12'}>
+                    <div className='card shadow-sm table-responsive'>
+                        <table className='table table-hover align-middle mb-0'>
+                            <thead>
+                                <tr><th /><th>Nombre</th><th>Fabricante</th><th>Tipo de dispositivo</th>{estaLogueado && <th />}</tr>
+                            </thead>
+                            <tbody>
+                                {plataformas.map((p) => (
+                                    <tr key={p.id}>
+                                        <td>{p.logo && <img src={p.logo} alt={p.nombre} className='logo' />}</td>
+                                        <td>{p.nombre}</td>
+                                        <td>{p.fabricante}</td>
+                                        <td className='text-body-secondary'>{p.tipo_dispositivo_nombre}</td>
+                                        {estaLogueado && (
+                                            <td className='text-end text-nowrap'>
+                                                <button onClick={() => editar(p)} className='btn btn-sm btn-outline-primary'>Editar</button>
+                                                <button onClick={() => eliminar(p)} className='btn btn-sm btn-outline-danger ms-1'>Eliminar</button>
+                                            </td>
+                                        )}
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
 
-            {estaLogueado && (
-                <form onSubmit={guardar}>
-                    <h2>{editando ? 'Editar plataforma' : 'Nueva plataforma'}</h2>
+                {estaLogueado && (
+                    <div className='col-lg-4'>
+                        <form onSubmit={guardar} className='card card-body shadow-sm'>
+                            <h2 className='h5 mb-3'>{editando ? 'Editar plataforma' : 'Nueva plataforma'}</h2>
 
-                    <input name='nombre' placeholder='Nombre' value={datos.nombre} onChange={cambiar} />
-                    <MensajeError mensaje={errores.nombre} />
+                            <div className='mb-3'>
+                                <label htmlFor='nombre' className='form-label'>Nombre</label>
+                                <input id='nombre' name='nombre' className='form-control' value={datos.nombre} onChange={cambiar} />
+                                <MensajeError mensaje={errores.nombre} />
+                            </div>
 
-                    <input name='fabricante' placeholder='Fabricante' value={datos.fabricante} onChange={cambiar} />
-                    <MensajeError mensaje={errores.fabricante} />
+                            <div className='mb-3'>
+                                <label htmlFor='fabricante' className='form-label'>Fabricante</label>
+                                <input id='fabricante' name='fabricante' className='form-control' value={datos.fabricante} onChange={cambiar} />
+                                <MensajeError mensaje={errores.fabricante} />
+                            </div>
 
-                    <select name='tipo_dispositivo' value={datos.tipo_dispositivo} onChange={cambiar}>
-                        <option value=''>Selecciona un tipo de dispositivo</option>
-                        {tipos.map((t) => <option key={t.id} value={t.id}>{t.nombre}</option>)}
-                    </select>
-                    <MensajeError mensaje={errores.tipo_dispositivo} />
+                            <div className='mb-3'>
+                                <label htmlFor='tipo_dispositivo' className='form-label'>Tipo de dispositivo</label>
+                                <select id='tipo_dispositivo' name='tipo_dispositivo' className='form-select' value={datos.tipo_dispositivo} onChange={cambiar}>
+                                    <option value=''>Selecciona un tipo</option>
+                                    {tipos.map((t) => <option key={t.id} value={t.id}>{t.nombre}</option>)}
+                                </select>
+                                <MensajeError mensaje={errores.tipo_dispositivo} />
+                            </div>
 
-                    <label>
-                        Logo (jpg, png o webp, máx. 2 MB)
-                        <input type='file' accept='.jpg,.jpeg,.png,.webp' onChange={(e) => setLogo(e.target.files[0])} />
-                    </label>
-                    <MensajeError mensaje={errores.logo} />
+                            <div className='mb-3'>
+                                <label htmlFor='logo' className='form-label'>Logo (jpg, png o webp, máx. 2 MB)</label>
+                                <input id='logo' type='file' className='form-control' accept='.jpg,.jpeg,.png,.webp' onChange={(e) => setLogo(e.target.files[0])} />
+                                <MensajeError mensaje={errores.logo} />
+                            </div>
 
-                    <button type='submit'>Guardar</button>
-                    {editando && <button type='button' onClick={(e) => { e.target.form.reset(); limpiar(); }}>Cancelar</button>}
-                </form>
-            )}
-        </div>
+                            <div className='d-flex gap-2'>
+                                <button type='submit' className='btn btn-primary'>Guardar</button>
+                                {editando && <button type='button' onClick={(e) => { e.target.form.reset(); limpiar(); }} className='btn btn-outline-secondary'>Cancelar</button>}
+                            </div>
+                        </form>
+                    </div>
+                )}
+            </div>
+        </>
     );
 }

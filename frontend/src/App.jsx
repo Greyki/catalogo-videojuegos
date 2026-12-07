@@ -14,15 +14,17 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <Navbar />
-        <Routes>
-          <Route path='/' element={<Catalogo />} />
-          <Route path='/login' element={<Login />} />
-          <Route path='/juegos/:id' element={<DetalleJuego />} />
-          <Route path='/juegos/nuevo' element={<RutaProtegida> <FormJuego /> </RutaProtegida> } />
-          <Route path='/juegos/:id/editar' element={<RutaProtegida> <FormJuego /> </RutaProtegida>} />
-          <Route path='/plataformas' element={<Plataformas />} />
-          <Route path='/tipos-dispositivo' element={<TiposDispositivo />} />
-        </Routes>
+        <main className='container py-4'>
+          <Routes>
+            <Route path='/' element={<Catalogo />} />
+            <Route path='/login' element={<Login />} />
+            <Route path='/juegos/:id' element={<DetalleJuego />} />
+            <Route path='/juegos/nuevo' element={<RutaProtegida> <FormJuego /> </RutaProtegida> } />
+            <Route path='/juegos/:id/editar' element={<RutaProtegida> <FormJuego /> </RutaProtegida>} />
+            <Route path='/plataformas' element={<Plataformas />} />
+            <Route path='/tipos-dispositivo' element={<TiposDispositivo />} />
+          </Routes>
+        </main>
       </BrowserRouter>
     </AuthProvider>
   )
