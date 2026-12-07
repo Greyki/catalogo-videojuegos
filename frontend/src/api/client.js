@@ -1,7 +1,8 @@
 import axios from 'axios';
 
+// En Vercel se define VITE_API_URL (la URL del backend en PythonAnywhere); en tu PC se usa la local
 const api = axios.create({
-    baseURL: 'http://127.0.0.1:8000/api'
+    baseURL: import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api'
 })
 
 api.interceptors.request.use((config) => {

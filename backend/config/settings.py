@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 from datetime import timedelta
 
@@ -17,18 +18,24 @@ from datetime import timedelta
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+def lista_env(nombre: str, por_defecto: str) -> list[str]:
+    """Lee una variable de entorno con valores separados por comas."""
+    return [v.strip() for v in os.environ.get(nombre, por_defecto).split(',') if v.strip()]
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
+# Configuración por variables de entorno: en tu PC no hay que definir ninguna (se usan los
+# valores por defecto de desarrollo); en el servidor se definen en el archivo WSGI.
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-vc%^%&bhb0hj(d00o3lo=l78+s)$n_6idyb^sx(g%b_gbyea2e'
+# La clave por defecto es pública (está en GitHub): en producción SIEMPRE definir DJANGO_SECRET_KEY
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-vc%^%&bhb0hj(d00o3lo=l78+s)$n_6idyb^sx(g%b_gbyea2e')
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', '1') == '1'
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+ALLOWED_HOSTS = lista_env('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1')
+
+# El servidor recibe HTTPS a través de un proxy: así Django genera URLs https:// para las portadas
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
 # Application definition
@@ -82,9 +89,10 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'catalogo_videojuegos',
-        'USER': 'root',
-        'PASSWORD': '',
+        'NAME': os.environ.get('DB_NAME', 'catalogo_videojuegos'),
+        'USER': os.environ.get('DB_USER', 'root'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
+        'HOST': os.environ.get('DB_HOST', 'localhost'),
         "OPTIONS": {"init_command": "SET sql_mode='STRICT_TRANS_TABLES'"}, # para evitar errores de MySQl
     }
 }
@@ -125,6 +133,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'static'  # destino de "collectstatic" (estilos del admin en el servidor)
 
 
 # Email
@@ -160,7 +169,4 @@ SIMPLE_JWT = {
 }
 
 # CORS
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-]
+CORS_ALLOWED_ORIGINS = lista_env('CORS_ALLOWED_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173')
