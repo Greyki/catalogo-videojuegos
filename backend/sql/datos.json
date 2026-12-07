@@ -1,0 +1,759 @@
+[
+{
+  "model": "catalogo.tipodispositivo",
+  "pk": 1,
+  "fields": {
+    "nombre": "Consola de sobremesa",
+    "descripcion": "Dispositivo diseñado para ejecutar videojuegos conectado a una pantalla."
+  }
+},
+{
+  "model": "catalogo.tipodispositivo",
+  "pk": 2,
+  "fields": {
+    "nombre": "PC",
+    "descripcion": "Computador de escritorio compatible con videojuegos."
+  }
+},
+{
+  "model": "catalogo.tipodispositivo",
+  "pk": 3,
+  "fields": {
+    "nombre": "Portátil",
+    "descripcion": "Dispositivo portátil diseñado para ejecutar videojuegos."
+  }
+},
+{
+  "model": "catalogo.tipodispositivo",
+  "pk": 4,
+  "fields": {
+    "nombre": "Móvil",
+    "descripcion": "Dispositivo móvil que permite ejecutar videojuegos mediante aplicaciones."
+  }
+},
+{
+  "model": "catalogo.tipodispositivo",
+  "pk": 5,
+  "fields": {
+    "nombre": "Realidad Virtual",
+    "descripcion": "Dispositivo que permite experimentar videojuegos en entornos virtuales inmersivos."
+  }
+},
+{
+  "model": "catalogo.plataforma",
+  "pk": 1,
+  "fields": {
+    "nombre": "PlayStation 5",
+    "fabricante": "Sony",
+    "tipo_dispositivo": 1,
+    "logo": ""
+  }
+},
+{
+  "model": "catalogo.plataforma",
+  "pk": 2,
+  "fields": {
+    "nombre": "Xbox Series X|S",
+    "fabricante": "Microsoft",
+    "tipo_dispositivo": 1,
+    "logo": ""
+  }
+},
+{
+  "model": "catalogo.plataforma",
+  "pk": 3,
+  "fields": {
+    "nombre": "Nintendo Switch",
+    "fabricante": "Nintendo",
+    "tipo_dispositivo": 1,
+    "logo": ""
+  }
+},
+{
+  "model": "catalogo.plataforma",
+  "pk": 4,
+  "fields": {
+    "nombre": "Nintendo Switch 2",
+    "fabricante": "Nintendo",
+    "tipo_dispositivo": 1,
+    "logo": ""
+  }
+},
+{
+  "model": "catalogo.plataforma",
+  "pk": 5,
+  "fields": {
+    "nombre": "Windows",
+    "fabricante": "Microsoft",
+    "tipo_dispositivo": 2,
+    "logo": ""
+  }
+},
+{
+  "model": "catalogo.plataforma",
+  "pk": 6,
+  "fields": {
+    "nombre": "macOS",
+    "fabricante": "Apple",
+    "tipo_dispositivo": 2,
+    "logo": ""
+  }
+},
+{
+  "model": "catalogo.plataforma",
+  "pk": 7,
+  "fields": {
+    "nombre": "Linux",
+    "fabricante": "Comunidad Linux",
+    "tipo_dispositivo": 2,
+    "logo": ""
+  }
+},
+{
+  "model": "catalogo.plataforma",
+  "pk": 8,
+  "fields": {
+    "nombre": "Steam Deck",
+    "fabricante": "Valve",
+    "tipo_dispositivo": 3,
+    "logo": ""
+  }
+},
+{
+  "model": "catalogo.plataforma",
+  "pk": 9,
+  "fields": {
+    "nombre": "ROG Ally",
+    "fabricante": "ASUS",
+    "tipo_dispositivo": 3,
+    "logo": ""
+  }
+},
+{
+  "model": "catalogo.plataforma",
+  "pk": 10,
+  "fields": {
+    "nombre": "Nintendo Switch Lite",
+    "fabricante": "Nintendo",
+    "tipo_dispositivo": 1,
+    "logo": ""
+  }
+},
+{
+  "model": "catalogo.plataforma",
+  "pk": 11,
+  "fields": {
+    "nombre": "Android",
+    "fabricante": "Google",
+    "tipo_dispositivo": 4,
+    "logo": ""
+  }
+},
+{
+  "model": "catalogo.plataforma",
+  "pk": 12,
+  "fields": {
+    "nombre": "iOS",
+    "fabricante": "Apple",
+    "tipo_dispositivo": 4,
+    "logo": ""
+  }
+},
+{
+  "model": "catalogo.plataforma",
+  "pk": 13,
+  "fields": {
+    "nombre": "Meta Quest",
+    "fabricante": "Meta",
+    "tipo_dispositivo": 5,
+    "logo": ""
+  }
+},
+{
+  "model": "catalogo.plataforma",
+  "pk": 14,
+  "fields": {
+    "nombre": "PlayStation VR2",
+    "fabricante": "Sony",
+    "tipo_dispositivo": 5,
+    "logo": ""
+  }
+},
+{
+  "model": "catalogo.plataforma",
+  "pk": 15,
+  "fields": {
+    "nombre": "Valve Index",
+    "fabricante": "Valve",
+    "tipo_dispositivo": 5,
+    "logo": ""
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 1,
+  "fields": {
+    "titulo": "The Legend of Zelda: Tears of the Kingdom",
+    "descripcion": "Link explora Hyrule y sus islas flotantes para salvar el reino.",
+    "genero": "Aventura",
+    "desarrollador": "Nintendo EPD",
+    "anio_lanzamiento": 2023,
+    "precio": "59990",
+    "disponibilidad": "EXCL_TOTAL",
+    "portada": "",
+    "plataformas": [
+      3,
+      4
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 2,
+  "fields": {
+    "titulo": "The Legend of Zelda: Echoes of Wisdom",
+    "descripcion": "Zelda utiliza poderes especiales para resolver misterios y salvar Hyrule.",
+    "genero": "Aventura",
+    "desarrollador": "Grezzo",
+    "anio_lanzamiento": 2024,
+    "precio": "54990",
+    "disponibilidad": "EXCL_TOTAL",
+    "portada": "",
+    "plataformas": [
+      3,
+      4
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 3,
+  "fields": {
+    "titulo": "Super Mario Odyssey",
+    "descripcion": "Mario recorre diferentes reinos para rescatar a la princesa Peach.",
+    "genero": "Plataformas",
+    "desarrollador": "Nintendo EPD",
+    "anio_lanzamiento": 2017,
+    "precio": "49990",
+    "disponibilidad": "EXCL_TOTAL",
+    "portada": "",
+    "plataformas": [
+      3,
+      10
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 4,
+  "fields": {
+    "titulo": "Super Mario Bros. Wonder",
+    "descripcion": "Mario y sus amigos viven aventuras en un mundo lleno de sorpresas.",
+    "genero": "Plataformas",
+    "desarrollador": "Nintendo EPD",
+    "anio_lanzamiento": 2023,
+    "precio": "54990",
+    "disponibilidad": "EXCL_TOTAL",
+    "portada": "",
+    "plataformas": [
+      3,
+      4
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 5,
+  "fields": {
+    "titulo": "Mario Kart 8 Deluxe",
+    "descripcion": "Compite en emocionantes carreras con personajes del universo Nintendo.",
+    "genero": "Carreras",
+    "desarrollador": "Nintendo EPD",
+    "anio_lanzamiento": 2017,
+    "precio": "49990",
+    "disponibilidad": "EXCL_TOTAL",
+    "portada": "",
+    "plataformas": [
+      3,
+      10
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 6,
+  "fields": {
+    "titulo": "Animal Crossing: New Horizons",
+    "descripcion": "Construye y personaliza una isla mientras convives con sus habitantes.",
+    "genero": "Simulación",
+    "desarrollador": "Nintendo EPD",
+    "anio_lanzamiento": 2020,
+    "precio": "49990",
+    "disponibilidad": "EXCL_TOTAL",
+    "portada": "",
+    "plataformas": [
+      3,
+      10
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 7,
+  "fields": {
+    "titulo": "Splatoon 3",
+    "descripcion": "Participa en combates multijugador utilizando armas de tinta.",
+    "genero": "Acción",
+    "desarrollador": "Nintendo EPD",
+    "anio_lanzamiento": 2022,
+    "precio": "49990",
+    "disponibilidad": "EXCL_TOTAL",
+    "portada": "",
+    "plataformas": [
+      3,
+      4
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 8,
+  "fields": {
+    "titulo": "Astro Bot",
+    "descripcion": "Acompaña a Astro en una aventura de plataformas por diferentes mundos.",
+    "genero": "Plataformas",
+    "desarrollador": "Team Asobi",
+    "anio_lanzamiento": 2024,
+    "precio": "59990",
+    "disponibilidad": "EXCL_TOTAL",
+    "portada": "",
+    "plataformas": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 9,
+  "fields": {
+    "titulo": "Demon's Souls",
+    "descripcion": "Explora un reino oscuro enfrentando peligrosos enemigos y jefes.",
+    "genero": "Rol de acción",
+    "desarrollador": "Bluepoint Games",
+    "anio_lanzamiento": 2020,
+    "precio": "59990",
+    "disponibilidad": "EXCL_TOTAL",
+    "portada": "",
+    "plataformas": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 10,
+  "fields": {
+    "titulo": "Gran Turismo 7",
+    "descripcion": "Conduce vehículos reales en circuitos y competiciones automovilísticas.",
+    "genero": "Carreras",
+    "desarrollador": "Polyphony Digital",
+    "anio_lanzamiento": 2022,
+    "precio": "49990",
+    "disponibilidad": "EXCL_TOTAL",
+    "portada": "",
+    "plataformas": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 11,
+  "fields": {
+    "titulo": "God of War Ragnarök",
+    "descripcion": "Kratos y Atreus enfrentan los acontecimientos del Ragnarök.",
+    "genero": "Acción y aventura",
+    "desarrollador": "Santa Monica Studio",
+    "anio_lanzamiento": 2022,
+    "precio": "49990",
+    "disponibilidad": "EXCL_CONSOLA",
+    "portada": "",
+    "plataformas": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 12,
+  "fields": {
+    "titulo": "Horizon Forbidden West",
+    "descripcion": "Aloy explora territorios peligrosos para descubrir una nueva amenaza.",
+    "genero": "Acción y aventura",
+    "desarrollador": "Guerrilla Games",
+    "anio_lanzamiento": 2022,
+    "precio": "49990",
+    "disponibilidad": "EXCL_CONSOLA",
+    "portada": "",
+    "plataformas": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 13,
+  "fields": {
+    "titulo": "Ghost of Tsushima",
+    "descripcion": "Un samurái lucha por proteger su hogar durante la invasión mongola.",
+    "genero": "Acción y aventura",
+    "desarrollador": "Sucker Punch Productions",
+    "anio_lanzamiento": 2020,
+    "precio": "39990",
+    "disponibilidad": "EXCL_CONSOLA",
+    "portada": "",
+    "plataformas": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 14,
+  "fields": {
+    "titulo": "The Last of Us Part I",
+    "descripcion": "Joel y Ellie sobreviven en un mundo devastado por una infección.",
+    "genero": "Supervivencia",
+    "desarrollador": "Naughty Dog",
+    "anio_lanzamiento": 2022,
+    "precio": "39990",
+    "disponibilidad": "EXCL_CONSOLA",
+    "portada": "",
+    "plataformas": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 15,
+  "fields": {
+    "titulo": "Uncharted: Legacy of Thieves Collection",
+    "descripcion": "Nathan Drake y Chloe Frazer protagonizan aventuras llenas de acción.",
+    "genero": "Aventura",
+    "desarrollador": "Naughty Dog",
+    "anio_lanzamiento": 2022,
+    "precio": "29990",
+    "disponibilidad": "EXCL_CONSOLA",
+    "portada": "",
+    "plataformas": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 16,
+  "fields": {
+    "titulo": "Marvel's Spider-Man Remastered",
+    "descripcion": "Peter Parker protege Nueva York enfrentando a peligrosos villanos.",
+    "genero": "Acción y aventura",
+    "desarrollador": "Insomniac Games",
+    "anio_lanzamiento": 2020,
+    "precio": "39990",
+    "disponibilidad": "EXCL_CONSOLA",
+    "portada": "",
+    "plataformas": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 17,
+  "fields": {
+    "titulo": "Gears 5",
+    "descripcion": "Lucha contra una amenaza alienígena en una intensa campaña de acción.",
+    "genero": "Disparos",
+    "desarrollador": "The Coalition",
+    "anio_lanzamiento": 2019,
+    "precio": "29990",
+    "disponibilidad": "EXCL_CONSOLA",
+    "portada": "",
+    "plataformas": [
+      5,
+      2
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 18,
+  "fields": {
+    "titulo": "Halo Infinite",
+    "descripcion": "Master Chief combate a las fuerzas enemigas en una campaña futurista.",
+    "genero": "Disparos",
+    "desarrollador": "343 Industries",
+    "anio_lanzamiento": 2021,
+    "precio": "39990",
+    "disponibilidad": "EXCL_CONSOLA",
+    "portada": "",
+    "plataformas": [
+      5,
+      2
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 19,
+  "fields": {
+    "titulo": "Forza Horizon 5",
+    "descripcion": "Participa en carreras y explora un enorme mundo abierto en México.",
+    "genero": "Carreras",
+    "desarrollador": "Playground Games",
+    "anio_lanzamiento": 2021,
+    "precio": "39990",
+    "disponibilidad": "MULTI",
+    "portada": "",
+    "plataformas": [
+      1,
+      5,
+      2
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 20,
+  "fields": {
+    "titulo": "Sea of Thieves",
+    "descripcion": "Explora los océanos y vive aventuras como pirata junto a otros jugadores.",
+    "genero": "Aventura",
+    "desarrollador": "Rare",
+    "anio_lanzamiento": 2018,
+    "precio": "29990",
+    "disponibilidad": "MULTI",
+    "portada": "",
+    "plataformas": [
+      1,
+      5,
+      2
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 21,
+  "fields": {
+    "titulo": "Minecraft",
+    "descripcion": "Construye estructuras y explora mundos generados mediante bloques.",
+    "genero": "Sandbox",
+    "desarrollador": "Mojang Studios",
+    "anio_lanzamiento": 2011,
+    "precio": "24990",
+    "disponibilidad": "MULTI",
+    "portada": "",
+    "plataformas": [
+      11,
+      3,
+      5,
+      12
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 22,
+  "fields": {
+    "titulo": "Fortnite",
+    "descripcion": "Compite en partidas multijugador donde el último jugador sobrevive.",
+    "genero": "Battle Royale",
+    "desarrollador": "Epic Games",
+    "anio_lanzamiento": 2017,
+    "precio": "0",
+    "disponibilidad": "MULTI",
+    "portada": "",
+    "plataformas": [
+      3,
+      1,
+      5,
+      2
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 23,
+  "fields": {
+    "titulo": "Cyberpunk 2077",
+    "descripcion": "Explora Night City en una aventura futurista de mundo abierto.",
+    "genero": "Rol de acción",
+    "desarrollador": "CD Projekt Red",
+    "anio_lanzamiento": 2020,
+    "precio": "39990",
+    "disponibilidad": "MULTI",
+    "portada": "",
+    "plataformas": [
+      1,
+      9,
+      8,
+      5,
+      2
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 24,
+  "fields": {
+    "titulo": "Baldur's Gate 3",
+    "descripcion": "Forma un grupo de aventureros y descubre una historia de fantasía.",
+    "genero": "Rol",
+    "desarrollador": "Larian Studios",
+    "anio_lanzamiento": 2023,
+    "precio": "44990",
+    "disponibilidad": "MULTI",
+    "portada": "",
+    "plataformas": [
+      1,
+      8,
+      5,
+      2
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 25,
+  "fields": {
+    "titulo": "Elden Ring",
+    "descripcion": "Explora las Tierras Intermedias y enfréntate a poderosos enemigos.",
+    "genero": "Rol de acción",
+    "desarrollador": "FromSoftware",
+    "anio_lanzamiento": 2022,
+    "precio": "44990",
+    "disponibilidad": "MULTI",
+    "portada": "",
+    "plataformas": [
+      1,
+      8,
+      5,
+      2
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 26,
+  "fields": {
+    "titulo": "Stardew Valley",
+    "descripcion": "Administra una granja y desarrolla relaciones con los habitantes del pueblo.",
+    "genero": "Simulación",
+    "desarrollador": "ConcernedApe",
+    "anio_lanzamiento": 2016,
+    "precio": "8990",
+    "disponibilidad": "MULTI",
+    "portada": "",
+    "plataformas": [
+      11,
+      7,
+      3,
+      5,
+      12,
+      6
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 27,
+  "fields": {
+    "titulo": "Terraria",
+    "descripcion": "Explora mundos bidimensionales, construye y combate criaturas.",
+    "genero": "Sandbox",
+    "desarrollador": "Re-Logic",
+    "anio_lanzamiento": 2011,
+    "precio": "6990",
+    "disponibilidad": "MULTI",
+    "portada": "",
+    "plataformas": [
+      11,
+      7,
+      3,
+      5,
+      12,
+      6
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 28,
+  "fields": {
+    "titulo": "Roblox",
+    "descripcion": "Crea experiencias interactivas y participa en juegos desarrollados por usuarios.",
+    "genero": "Plataformas",
+    "desarrollador": "Roblox Corporation",
+    "anio_lanzamiento": 2006,
+    "precio": "0",
+    "disponibilidad": "MULTI",
+    "portada": "",
+    "plataformas": [
+      11,
+      5,
+      12
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 29,
+  "fields": {
+    "titulo": "Among Us",
+    "descripcion": "Descubre al impostor mientras completas tareas en una nave espacial.",
+    "genero": "Multijugador",
+    "desarrollador": "Innersloth",
+    "anio_lanzamiento": 2018,
+    "precio": "3990",
+    "disponibilidad": "MULTI",
+    "portada": "",
+    "plataformas": [
+      11,
+      3,
+      1,
+      5,
+      2,
+      12
+    ]
+  }
+},
+{
+  "model": "catalogo.videojuego",
+  "pk": 30,
+  "fields": {
+    "titulo": "No Man's Sky",
+    "descripcion": "Explora un universo procedural con planetas y criaturas diferentes.",
+    "genero": "Aventura y exploración",
+    "desarrollador": "Hello Games",
+    "anio_lanzamiento": 2016,
+    "precio": "29990",
+    "disponibilidad": "MULTI",
+    "portada": "",
+    "plataformas": [
+      3,
+      1,
+      9,
+      8,
+      5,
+      2
+    ]
+  }
+}
+]

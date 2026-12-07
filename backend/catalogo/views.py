@@ -4,8 +4,10 @@ from rest_framework.exceptions import ValidationError
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.response import Response
 
-from .models import *
-from .serializers import *
+# Imports explícitos: con "import *" el ValidationError de Django (que viene de validators.py)
+# reemplazaba al de DRF y eliminar una plataforma con juegos daba error 500 en vez de 400
+from .models import Plataforma, TipoDispositivo, Videojuego
+from .serializers import PlataformaSerializer, TipoDispositivoSerializer, VideojuegoSerializer
 
 # Create your views here.
 

@@ -5,3 +5,4 @@ venv/
 .env
 backend/media/
 backend/static/
+backend/db.sqlite3
