@@ -8,6 +8,7 @@ export default function Catalogo() {
     const [plataforma, setPlataforma] = useState([]);
     const [filtros, setFiltros] = useState({ search: '', tipo_dispositivo: '', plataforma: '', disponibilidad: ''});
     const [cargando, setCargando] = useState(true);
+    const [error, setError] = useState('');
 
     useEffect(() => {
         api.get('/tipos-dispositivo/').then((r) => setTiposDispositivo(r.data));
@@ -17,7 +18,8 @@ export default function Catalogo() {
     useEffect(() => {
         const params = Object.fromEntries(Object.entries(filtros).filter(([, v]) => v !== ''));
         api.get('/videojuegos/', { params })
-            .then((r) => setJuegos(r.data))
+            .then((r) => { setJuegos(r.data); setError(''); })
+            .catch(() => setError('No se pudo conectar con el servidor'))
             .finally(() => setCargando(false));
     }, [filtros]);
 
@@ -54,7 +56,7 @@ export default function Catalogo() {
                 </select>
             </div>
 
-            {cargando ? <p>Cargando...</p> : (
+            {cargando ? <p>Cargando...</p> : error ? <p className='error'>{error}</p> : (
                 juegos.length === 0 ? <p>No se encontraron juegos</p> : (
                     <div className='grilla'>
                         {juegos.map((j) => <TarjetaJuego key={j.id} juego={j} />)}
